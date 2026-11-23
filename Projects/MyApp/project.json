@@ -1,5 +1,5 @@
 {
-  "Version": 7,
+  "Version": 8,
   "Id": "ac8432b7-dc66-40ac-b0db-dc0917ef3196",
   "Name": "MyApp",
   "Type": "Desktop",
@@ -17,7 +17,8 @@
     "WorkerProjectIds": [],
     "DefaultWindow": "wnd_Demo",
     "DefaultWebPage": "",
-    "WebRequestHandler": ""
+    "WebRequestHandler": "",
+    "DefaultMobilePage": ""
   },
   "Metadata": {
     "Identity": {
@@ -47,6 +48,41 @@
       "DeploymentNetworkAccess": "AllInterfaces",
       "PublicUrl": "",
       "OpenBrowserOnDeployment": false
+    },
+    "MobilePlatform": {
+      "Ios": {
+        "BundleIdentifier": "",
+        "BuildNumber": 1,
+        "UsesNonExemptEncryption": false,
+        "Privacy": {
+          "RequiredReasonApis": [],
+          "CollectedData": [],
+          "Tracking": false,
+          "TrackingDomains": []
+        },
+        "DeviceFamilies": [
+          "IPhone",
+          "IPad"
+        ],
+        "IPhoneOrientations": [
+          "Portrait",
+          "LandscapeLeft",
+          "LandscapeRight"
+        ],
+        "IPadOrientations": [
+          "Portrait",
+          "LandscapeLeft",
+          "LandscapeRight",
+          "PortraitUpsideDown"
+        ],
+        "MinimumOSVersion": "17.0"
+      }
+    },
+    "WebInstallation": {
+      "AllowInstallation": false,
+      "ShortName": "",
+      "ThemeColour": "",
+      "BackgroundColour": ""
     },
     "FileAssociations": [],
     "UrlSchemes": [],

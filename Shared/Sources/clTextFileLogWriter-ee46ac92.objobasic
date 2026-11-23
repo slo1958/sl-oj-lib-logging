@@ -72,7 +72,7 @@ Public Class clTextFileLogWriter Implements lib_LogManager.itfLogWriter
 
     Try
 
-      Var tmp_line() As String = array(MessageTime, MessageSource, MessageSeverity, MessageText)
+      Var tmp_line() As String = [MessageTime, MessageSource, MessageSeverity, MessageText]
       Var Text As String = tmp_line.Join(field_separator)
 
       file_path.AppendLine(text)
