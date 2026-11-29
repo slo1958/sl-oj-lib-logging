@@ -5,7 +5,7 @@
   "Kind": "Module",
   "BuildScope": "Application",
   "Namespace": "",
-  "Folder": "sl-lib-logging",
+  "Folder": "sl-lib-logging/logWriters",
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,

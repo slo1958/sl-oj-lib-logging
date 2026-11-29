@@ -1,0 +1,43 @@
+Public Class clExternalListboxLogWriter Implements lib_LogManager.itfLogWriter
+
+    Public Constructor(prmTarget As ListBox)
+
+    Self.lb = prmTarget
+
+    End Constructor
+    Public Property lb As Listbox
+    Public Sub Reset()
+    Self.lb.ColumnCount = 4
+
+    Self.lb.HasHeaders = True
+
+    Self.lb.SetHeaderText(0) = kSeverity
+    Self.lb.SetHeaderText(1) = kWhen
+    Self.lb.SetHeaderText(2) = kWho
+    Self.lb.SetHeaderText(3) = kMessage
+
+    lb.RemoveAllRows()
+
+    Return
+    End Sub
+  Public Const kMessage As string = "Message"
+    Public Const kSeverity As string = "Severity"
+    Public Const kWhen As string = "When"
+    Public Const kWho As string = "Who"
+    Public Sub AddLogEntry(MessageSeverity As string, MessageTime As string, MessageSource As string, MessageText As string)
+
+
+    Var row As Integer = Self.lb.AddRow()
+
+    Self.lb.SetCellText(row, 0) = MessageSeverity
+    Self.lb.SetCellText(row, 1) = MessageTime
+    Self.lb.SetCellText(row, 2) = MessageSource
+    Self.lb.SetCellText(row, 3) = MessageText
+
+    self.lb.ScrollToRow(row)
+
+    Return
+
+
+    End Sub
+End Class

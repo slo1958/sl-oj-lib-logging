@@ -5,12 +5,18 @@
   "Kind": "Class",
   "BuildScope": "Application",
   "Namespace": "",
-  "Folder": "",
+  "Folder": "sl-lib-logging/logWriters",
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,
   "CodeFile": "ListBoxLogWriter-29c0793e.objobasic",
   "LayoutFile": "",
-  "Notes": [],
+  "Notes": [
+    {
+      "Name": "About",
+      "Content": "This logWriter is a subclass of the Listbox",
+      "IsPreviewMode": false
+    }
+  ],
   "InspectorBehaviour": []
 }
