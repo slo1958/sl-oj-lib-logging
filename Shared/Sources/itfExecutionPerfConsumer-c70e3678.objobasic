@@ -1,0 +1,4 @@
+Public Interface itfExecutionPerfConsumer
+
+    Sub HandleExecutionPerfData(prmWhen As string, prmEvent As string, prmItem As string, prmNbrCalls As integer, PrmTotalTime As double)
+End Interface

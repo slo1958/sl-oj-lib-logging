@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "itfExecutionPerfConsumer",
+  "Id": "c70e3678-d027-4f17-bc4b-5948edff76e0",
+  "Kind": "Interface",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-lib-logging",
+  "ParentModule": "lib_LogManager",
+  "ParentModuleId": "e3832525-499e-4d7f-90e7-ed3db6338a38",
+  "AvailableInDesigner": false,
+  "CodeFile": "itfExecutionPerfConsumer-c70e3678.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

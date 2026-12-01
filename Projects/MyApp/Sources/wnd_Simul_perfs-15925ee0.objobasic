@@ -1,0 +1,272 @@
+Public Class wnd_Simul_perfs Inherits Window
+
+    Sub Button1_Pressed()
+    RunSimulation()
+    End Sub
+    Public Sub RunSimulation()
+    Var lb As lib_LogManager.clLogManager
+    #
+    # Using performance writer and logWriter with a standard listbox
+    # 
+    lb = lib_LogManager.clLogManager.GetDefaultLogingSupport()
+
+    lb.UpdateWarningMessageHandling(10, True)
+
+    Var lw1 As New clExternalListboxLogWriter(Listbox1)
+    Var lw2 As New clExternalListboxPerfWriter(Listbox2)
+
+    lb.AddWriter("LBP01", lw1)
+    lb.AddWriter("LBP02", lw2)
+
+    lw1.Reset()
+    lw2.Reset()
+
+    lb.StartTask("Exemple 1-2")
+
+    runtests1(lb)
+    runtests2(lb)
+
+    lb.EndTask("Exemple 1-2")
+
+
+    lb.StartTask("Exemple 3-4")
+
+    runtests3(lb)
+    runtests4(lb)
+
+    lb.EndTask("Exemple 3-4")
+
+    lb.WriteAllMethodStatistics()
+
+    lb.ResetWriters()
+
+    Return
+
+    End Sub
+    Public Sub EmptyMethodInteger(lb As lib_LogManager.clLogManager, prmValue As integer)
+
+    lb.EnterMethod(CurrentMethodName())
+
+
+    lb.ExitMethod(CurrentMethodName())
+
+
+    End Sub
+    Public Sub RunTests1(lb As lib_LogManager.clLogManager)
+
+    lb.ClearAllMethods()
+
+    Self.intarray1.Clear()
+    Self.intarray2.Clear()
+
+    lb.StartTask("Tests1")
+
+    For i As Integer = 0 To cstcountperloop * cstcountloops
+      EmptyMethodInteger(lb, i)
+      AddObjectAndCastInteger(lb, i)
+      AddInteger(lb, i)
+
+    Next
+
+    lb.EndTask("Tests1")
+
+    lb.WriteAllMethodStatistics()
+    lb.WriteSummary()
+
+
+    Return
+
+
+    End Sub
+    Public Sub AddInteger(lb As lib_LogManager.clLogManager, prmValue As integer)
+
+    lb.EnterMethod(CurrentMethodName())
+
+    intarray1.Append(prmvalue)
+
+    lb.ExitMethod(CurrentMethodName())
+
+
+    End Sub
+    Public Sub AddObjectAndCastInteger(lb As lib_LogManager.clLogManager, prmValue As object)
+
+    lb.EnterMethod(CurrentMethodName())
+
+    intarray2.Append(integer(prmvalue))
+
+    lb.ExitMethod(CurrentMethodName())
+
+
+    End Sub
+    Public Sub RunTests2(lb As lib_LogManager.clLogManager)
+
+    lb.ClearAllMethods()
+
+    Self.intarray1.Clear()
+    Self.intarray2.Clear()
+
+    lb.StartTask("Tests2")
+
+    For j As Integer = 0 To cstcountloops
+
+      For i As Integer = 0 To cstcountperloop
+        EmptyMethodInteger(lb, i)
+      Next
+
+      For i As Integer = 0 To cstcountperloop
+        AddObjectAndCastInteger(lb, i)
+      Next
+
+      For i As Integer = 0 To cstcountperloop
+        AddInteger(lb, i)
+      Next
+
+    Next
+
+    lb.EndTask("Tests2")
+
+    lb.WriteAllMethodStatistics()
+    lb.WriteSummary()
+
+
+    Return
+
+
+    End Sub
+    Public Sub RunTests3(lb As lib_LogManager.clLogManager)
+
+    lb.ClearAllMethods()
+
+    Self.strarray1.Clear()
+    Self.strarray2.Clear()
+
+    lb.StartTask("Tests3-Str")
+
+    For j As Integer = 0 To cstcountloops
+
+      For i As Integer = 0 To cstcountperloop
+        EmptyMethodString(lb, i.ToString())
+      Next
+
+      For i As Integer = 0 To cstcountperloop
+        AddObjectAndCaststring(lb, i.ToString())
+      Next
+
+      For i As Integer = 0 To cstcountperloop
+        AddString(lb, i.ToString())
+      Next
+
+    Next
+
+    lb.EndTask("Tests3-str")
+
+    lb.WriteAllMethodStatistics()
+    lb.WriteSummary()
+
+
+    Return
+
+
+    End Sub
+    Public Sub AddString(lb As lib_LogManager.clLogManager, prmValue As string)
+
+    lb.EnterMethod(CurrentMethodName())
+
+    strarray1.Append(prmvalue)
+
+    lb.ExitMethod(CurrentMethodName())
+
+
+    End Sub
+    Public Sub AddObjectAndCastString(lb As lib_LogManager.clLogManager, prmValue As object)
+
+    lb.EnterMethod(CurrentMethodName())
+
+    strarray2.Append(string(prmvalue))
+
+    lb.ExitMethod(CurrentMethodName())
+
+
+    End Sub
+    Public Sub EmptyMethodString(lb As lib_LogManager.clLogManager, prmValue As string)
+
+    lb.EnterMethod(CurrentMethodName())
+
+
+    lb.ExitMethod(CurrentMethodName())
+
+
+    End Sub
+    Public Sub AddDouble(lb As lib_LogManager.clLogManager, prmValue As double)
+
+    lb.EnterMethod(CurrentMethodName())
+
+    dblarray1.Append(prmvalue)
+
+    lb.ExitMethod(CurrentMethodName())
+
+
+    End Sub
+    Public Sub AddObjectAndCastDouble(lb As lib_LogManager.clLogManager, prmValue As object)
+
+    lb.EnterMethod(CurrentMethodName())
+
+    dblarray2.Append(Double(prmvalue))
+
+    lb.ExitMethod(CurrentMethodName())
+
+
+    End Sub
+    Public Sub EmptyMethodDouble(lb As lib_LogManager.clLogManager, prmValue As double)
+
+    lb.EnterMethod(CurrentMethodName())
+
+
+    lb.ExitMethod(CurrentMethodName())
+
+
+    End Sub
+    Public Sub RunTests4(lb As lib_LogManager.clLogManager)
+
+    lb.ClearAllMethods()
+
+    Self.dblarray1.Clear()
+    Self.dblarray2.Clear()
+
+    lb.StartTask("Tests4-dbl")
+
+    For j As Integer = 0 To cstcountloops
+
+      For i As Integer = 0 To cstcountperloop
+        EmptyMethodDouble(lb, i * 1.01)
+      Next
+
+      For i As Integer = 0 To cstcountperloop
+        AddObjectAndCastDouble(lb, i * 1.01)
+      Next
+
+      For i As Integer = 0 To cstcountperloop
+        AddDouble(lb, i * 1.01)
+      Next
+
+    Next
+
+    lb.EndTask("Tests4-dbl")
+
+    lb.WriteAllMethodStatistics()
+    lb.WriteSummary()
+
+
+    Return
+
+
+    End Sub
+    Public Const cstCountLoops As Integer = 10
+  Public Const cstCountPerLoop As Integer = 1000
+    Public Property intarray2() As integer
+    Public Property strarray1() As string
+    Public Property strarray2() As string
+    Public Property intarray1() As integer
+    Public Property dblarray1() As double
+    Public Property dblarray2() As double
+End Class

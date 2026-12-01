@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clTextFilePerfWriter",
+  "Id": "a0619c56-7a2c-43ec-b01b-15df8749f58a",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-lib-logging/logWriters",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clTextFilePerfWriter-a0619c56.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

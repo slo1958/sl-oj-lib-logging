@@ -9,6 +9,15 @@ Private Class clLogWriterEntry
     Self.Enabled = True
     Self.logWriter = Writer
 
+    Self.AcceptExecutionPerfs = Writer IsA itfExecutionPerfConsumer
+
+    If Self.AcceptExecutionPerfs Then
+      Self.logExecutionPerf = itfExecutionPerfConsumer(Writer)
+
+    Else
+      Self.logExecutionPerf = Nothing
+
+    End If
 
     Self.AcceptedSeverity = New clSeverityFilter
 
@@ -32,4 +41,6 @@ Private Class clLogWriterEntry
     End Try
 
     End Function
+    Public Property logExecutionPerf As itfExecutionPerfConsumer
+    Public Property AcceptExecutionPerfs As Boolean
 End Class

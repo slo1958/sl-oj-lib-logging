@@ -1,0 +1,7 @@
+<Window width="800" height="544" title="Simulated performance info" platform="macos">
+  <ListBox name="ListBox1" x="20" y="32" width="752" height="200" lockRight="true" />
+  <ListBox name="ListBox2" x="20" y="280" width="752" height="200" lockRight="true" />
+  <Button name="Button1" x="692" y="488" width="80" height="30" text="Button" />
+  <Label name="Label1" x="20" y="0" width="120" height="32" text="LogrWriiter Output" />
+  <Label name="Label2" x="20" y="248" width="120" height="32" text="PerfWriter Output" />
+</Window>

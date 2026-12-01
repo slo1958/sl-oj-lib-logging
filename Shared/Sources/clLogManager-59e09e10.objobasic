@@ -414,6 +414,8 @@ Public Class clLogManager Implements itfLogWriter
 
       WriteInformation(cstInternalSource, cstMsgEndTask, prmTaskID, tmp.GetExecutionTime().ToString(formatForExecutionTime))
 
+      internal_ShareExecutionPerf(cstPerfEndTask, prmTaskID, 1, tmp.GetExecutionTime())
+
     End If
 
     End Sub
@@ -509,6 +511,9 @@ Public Class clLogManager Implements itfLogWriter
       # Var itertime As Double = If(count <= 0, 0, tottime / count)
 
       WriteStatistics(cstMsgMethodStatistics, prmMethodName, p.Count.ToString(), p.Duration.ToString(FormatForExecutionTime), p.Average().ToString(FormatForExecutionTime))
+
+      internal_ShareExecutionPerf(cstPerfMethodCalls, prmMethodName, p.Count, p.Duration)
+
 
     Else
 
@@ -904,4 +909,26 @@ Public Class clLogManager Implements itfLogWriter
 
     End Sub
     Public Property ExitCode As integer
+    Public Property Consumers() As itfexecutionPerfConsumer
+    Public Sub internal_ShareExecutionPerf(prmEvent As string, prmItem As string, prmNbrCalls As integer, PrmTotalTime As double)
+    #
+    # If the severity of the message is globally authorized, forward the message to each active writer
+    #
+    # Severity can also be filtered individually at the level of each writer
+    #
+
+
+    Var TimeStamp As String = DateTime.Now.ToSQLDateTime()
+
+    For Each Writer As Internals.clLogWriterEntry In writers
+      If Writer.AcceptExecutionPerfs Then
+        Writer.logExecutionPerf.HandleExecutionPerfData(TimeStamp, prmEvent, prmItem, prmNbrCalls, PrmTotalTime)
+
+      End If
+
+    Next
+
+
+    Return
+    End Sub
 End Class

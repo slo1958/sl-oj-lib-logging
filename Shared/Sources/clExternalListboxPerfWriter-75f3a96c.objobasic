@@ -1,0 +1,53 @@
+Public Class clExternalListboxPerfWriter Implements lib_LogManager.itfExecutionPerfConsumer, lib_LogManager.itfLogWriter
+
+    Public Constructor(prmTarget As ListBox)
+
+    Self.lb = prmTarget
+
+    End Constructor
+    Public Property lb As Listbox
+    Public Sub Reset()
+    Self.lb.ColumnCount = 5
+
+    Self.lb.HasHeaders = True
+
+    Self.lb.SetHeaderText(0) = kWhen
+    Self.lb.SetHeaderText(1) = kEvent
+    Self.lb.SetHeaderText(2) = kItem
+    Self.lb.SetHeaderText(3) = kCount
+    Self.lb.SetHeaderText(4) = kTotalTime
+
+
+    lb.RemoveAllRows()
+
+    Return
+    End Sub
+    Public Sub AddLogEntry(MessageSeverity As string, MessageTime As string, MessageSource As string, MessageText As string)
+
+
+    Return
+
+
+    End Sub
+
+      Sub HandleExecutionPerfData(prmWhen As String, prmEvent As String, prmItem As String, prmNbrCalls As Integer, PrmTotalTime As Double)
+    Var row As Integer = Self.lb.AddRow()
+
+    Self.lb.SetCellText(row, 0) = prmWhen
+    Self.lb.SetCellText(row, 1) = prmevent
+    Self.lb.SetCellText(row, 2) = prmItem
+    Self.lb.SetCellText(row, 3) = prmNbrCalls.ToString()
+    Self.lb.SetCellText(row, 4) = PrmTotalTime.ToString()
+
+    Self.lb.ScrollToRow(row)
+
+    Return
+
+
+      End Sub
+    Public Const kItem As string = "Item"
+    Public Const kEvent As string = "Event"
+    Public Const kTotalTime As string = "TotalTime"
+    Public Const kWhen As string = "When"
+    Public Const kCount As string = "Count"
+End Class

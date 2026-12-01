@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "wnd_Simul_perfs",
+  "Id": "15925ee0-4a20-4318-ae1b-8081185ad773",
+  "Kind": "Window",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "wnd_Simul_perfs-15925ee0.objobasic",
+  "LayoutFile": "wnd_Simul_perfs-15925ee0.layout.xml",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

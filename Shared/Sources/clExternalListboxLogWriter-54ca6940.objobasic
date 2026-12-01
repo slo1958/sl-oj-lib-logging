@@ -34,7 +34,7 @@ Public Class clExternalListboxLogWriter Implements lib_LogManager.itfLogWriter
     Self.lb.SetCellText(row, 2) = MessageSource
     Self.lb.SetCellText(row, 3) = MessageText
 
-    self.lb.ScrollToRow(row)
+    Self.lb.ScrollToRow(row)
 
     Return
 

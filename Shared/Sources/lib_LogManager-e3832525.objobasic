@@ -35,4 +35,6 @@ Private Const cstMsgWarningWithIDMsgDisabled As String = "Warning messages %0 di
 Private Const cstMsgResetWarningCounterForID As String = " Reset warning counter for %0"
 Private Const cstMsgResetAllWarningCounters As String = " Reset all warning counters."
 Private Const cDefaultExitCode As Integer = -1
+Public Const cstPerfEndTask As String = "EndTask"
+Public Const cstPerfMethodCalls As String = "MethodCalls"
 End Module

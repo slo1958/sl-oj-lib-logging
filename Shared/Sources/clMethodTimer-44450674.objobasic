@@ -25,9 +25,6 @@ Private Class clMethodTimer
 
     For Each entry As clTaskTimer In Self.Timers
       If entry.Completed() Then
-        Pragma note "Nothing to do"
-
-      Else
         count = count + 1
         totexecution = totexecution + entry.GetExecutionTime()
 

@@ -121,4 +121,10 @@ Public Class wnd_Demo Inherits Window
 
 
   End Sub
+  Sub Button7_Pressed()
+    Var w As New wnd_Simul_perfs
+
+    w.ShowModal(True)
+
+  End Sub
 End Class
