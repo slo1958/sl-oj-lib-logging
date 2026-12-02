@@ -17,6 +17,7 @@ Public Class wnd_Simul_perfs Inherits Window
 
     lb.ResetAllWriters()
 
+
     lb.StartTask("Exemple 1-2")
 
     runtests1(lb)
