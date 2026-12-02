@@ -1,6 +1,7 @@
 # sl-oj-lib-logging
 Document updated 2026-12-02
 Objo version: 26.10.9
+Library version: 0.2
 
 ## Library of Objo components to handle log messages.
 
