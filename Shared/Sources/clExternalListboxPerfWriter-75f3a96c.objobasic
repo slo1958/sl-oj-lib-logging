@@ -1,4 +1,4 @@
-Public Class clExternalListboxPerfWriter Implements lib_LogManager.itfExecutionPerfConsumer, lib_LogManager.itfLogWriter
+Public Class clExternalListboxPerfWriter Implements lib_LogManager.itfRawPerfWriter
 
     Public Constructor(prmTarget As ListBox)
 
@@ -23,14 +23,14 @@ Public Class clExternalListboxPerfWriter Implements lib_LogManager.itfExecutionP
     Return
     End Sub
     Public Sub AddLogEntry(MessageSeverity As string, MessageTime As string, MessageSource As string, MessageText As string)
-
+    Pragma Unused MessageSeverity, MessageTime, MessageSource, MessageText
 
     Return
 
 
     End Sub
 
-      Sub HandleExecutionPerfData(prmWhen As String, prmEvent As String, prmItem As String, prmNbrCalls As Integer, PrmTotalTime As Double)
+      Sub AddRawPerfData(prmWhen As String, prmEvent As String, prmItem As String, prmNbrCalls As Integer, PrmTotalTime As Double)
     Var row As Integer = Self.lb.AddRow()
 
     Self.lb.SetCellText(row, 0) = prmWhen

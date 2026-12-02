@@ -1,0 +1,5 @@
+Public Interface itfRawPerfWriter
+
+    Sub AddRawPerfData(prmWhen As string, prmEvent As string, prmItem As string, prmNbrCalls As integer, PrmTotalTime As double)
+      Sub Reset()
+End Interface

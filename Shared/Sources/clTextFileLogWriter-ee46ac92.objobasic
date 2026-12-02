@@ -87,4 +87,6 @@ Public Class clTextFileLogWriter Implements lib_LogManager.itfLogWriter
     Return
 
     End Sub
+    Public Sub Reset()
+    End Sub
 End Class

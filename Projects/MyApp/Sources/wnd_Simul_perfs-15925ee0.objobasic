@@ -12,14 +12,10 @@ Public Class wnd_Simul_perfs Inherits Window
 
     lb.UpdateWarningMessageHandling(10, True)
 
-    Var lw1 As New clExternalListboxLogWriter(Listbox1)
-    Var lw2 As New clExternalListboxPerfWriter(Listbox2)
+    lb.AddLogWriter("LBP01", New clExternalListboxLogWriter(Listbox1))
+    lb.AddRawPerfWriter("LBP02", New clExternalListboxPerfWriter(Listbox2))
 
-    lb.AddWriter("LBP01", lw1)
-    lb.AddWriter("LBP02", lw2)
-
-    lw1.Reset()
-    lw2.Reset()
+    lb.ResetAllWriters()
 
     lb.StartTask("Exemple 1-2")
 
@@ -38,7 +34,7 @@ Public Class wnd_Simul_perfs Inherits Window
 
     lb.WriteAllMethodStatistics()
 
-    lb.ResetWriters()
+    lb.RemoveAllWriters()
 
     Return
 

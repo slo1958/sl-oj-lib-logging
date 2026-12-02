@@ -1,25 +1,29 @@
-Private Class clLogWriterEntry
+Private Class clLogWriterEntry Implements lib_LogManager.itfLogWriter, lib_LogManager.itfRawPerfWriter
 
-    Public Property Identity As String
-    Public Property Enabled As Boolean
-    Public Property logWriter As itfLogWriter
+    Public Property mIdentity As String
+    Private Property mEnabled As Boolean
+    Private Property logMessageWriter As itfLogWriter
     Public Constructor(WriterID As string, Writer As itfLogWriter)
 
-    Self.Identity = WriterID
-    Self.Enabled = True
-    Self.logWriter = Writer
+    Self.mIdentity = WriterID
+    Self.mEnabled = True
+    Self.logMessageWriter = Writer
+    Self.logRawPerfWriter = Nothing
 
-    Self.AcceptExecutionPerfs = Writer IsA itfExecutionPerfConsumer
+    Self.AcceptedSeverity = New clSeverityFilter
 
-    If Self.AcceptExecutionPerfs Then
-      Self.logExecutionPerf = itfExecutionPerfConsumer(Writer)
+    # work around limitations in Objo, preventing the call of the proper constructor
 
-    Else
-      Self.logExecutionPerf = Nothing
+    If writer IsA lib_LogManager.itflogwriter Then
+      Self.logMessageWriter = Writer
+      Self.logRawPerfWriter = Nothing
+
+    ElseIf writer IsA lib_LogManager.itfrawperfwriter Then
+      Self.logMessageWriter = Nothing
+      Self.logRawPerfWriter = lib_LogManager.itfrawperfwriter(Writer)
 
     End If
 
-    Self.AcceptedSeverity = New clSeverityFilter
 
     Return
 
@@ -41,6 +45,96 @@ Private Class clLogWriterEntry
     End Try
 
     End Function
-    Public Property logExecutionPerf As itfExecutionPerfConsumer
-    Public Property AcceptExecutionPerfs As Boolean
+    Private Property logRawPerfWriter As itfRawPerfWriter
+    Public Constructor(WriterID As string, Writer As itfRawPerfWriter)
+
+    Self.mIdentity = WriterID
+    Self.mEnabled = True
+
+    Self.logMessageWriter = Nothing
+    Self.logRawPerfWriter = Writer
+
+    Self.AcceptedSeverity = Nothing
+
+
+
+    # work around limitations in Objo, preventing the call of the proper constructor
+
+    If writer IsA lib_LogManager.itflogwriter Then
+      Self.logMessageWriter = lib_LogManager.itflogwriter(Writer)
+      Self.logRawPerfWriter = Nothing
+
+    ElseIf writer IsA lib_LogManager.itfrawperfwriter Then
+      Self.logMessageWriter = Nothing
+      Self.logRawPerfWriter = lib_LogManager.itfrawperfwriter(Writer)
+
+    End If
+
+
+    Return
+
+    End Constructor
+
+      Sub AddLogEntry(MessageSeverity As String, MessageTime As String, MessageSource As String, MessageText As String)
+    If Self.logMessageWriter = Nothing Then Return
+
+    If Self.mEnabled And Self.AcceptSeverity(MessageSeverity) Then
+      Self.logMessageWriter.AddLogEntry(MessageSeverity, MessageTime, MessageSource, MessageText)
+
+    End If
+
+    Return
+
+      End Sub
+
+      Sub Reset()
+
+    If Self.logMessageWriter <> Nothing Then Self.logMessageWriter.Reset()
+
+    If Self.logRawPerfWriter <> Nothing Then Self.logRawPerfWriter.Reset()
+
+    Return
+
+      End Sub
+
+      Sub AddRawPerfData(prmWhen As String, prmEvent As String, prmItem As String, prmNbrCalls As Integer, PrmTotalTime As Double)
+    If Self.logRawPerfWriter = Nothing Then Return
+
+    If self.mEnabled Then
+      Self.logRawPerfWriter.AddRawPerfData(prmWhen, prmEvent, prmItem, prmNbrCalls, PrmTotalTime)
+
+    End If
+      End Sub
+    Public Sub Enable()
+    Self.mEnabled = True
+
+    return
+    End Sub
+    Public Sub Disable()
+    Self.mEnabled = false
+
+    return
+    End Sub
+    Public Function EnabledForLogMessage(MessageSeverity As String) As Boolean
+
+    If Not mEnabled Then Return False
+    If Self.logMessageWriter = Nothing Then Return False
+
+    Return Self.AcceptSeverity(MessageSeverity)
+
+
+    End Function
+    Public Function EnabledForRawPerf() As Boolean
+
+    If Not mEnabled Then Return False
+
+    Return Self.logRawPerfWriter <> Nothing
+
+
+    End Function
+    Public Function Identity() As String
+
+    Return Self.mIdentity
+
+    End Function
 End Class

@@ -34,4 +34,6 @@ Public Class ListBoxLogWriter Inherits ListBox Implements lib_LogManager.itfLogW
     Public Const kWhen As string = "When"
     Public Const kWho As string = "Who"
     Event Opening()
+      Public Sub Reset()
+      End Sub
 End Class

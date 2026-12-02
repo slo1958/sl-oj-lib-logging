@@ -1,6 +1,6 @@
 Public Class clLogManager Implements itfLogWriter
 
-    Public Sub AddWriter(prmWriterId As string, prmWriter As itfLogWriter, Optional InformWriters As boolean = True)
+    Public Sub AddLogWriter(prmWriterId As string, prmWriter As itfLogWriter, Optional InformWriters As boolean = True)
     #
     # Add a log writer
     #
@@ -13,18 +13,21 @@ Public Class clLogManager Implements itfLogWriter
     # (nothing)
     #
 
-    For Each tmp As Internals.clLogWriterEntry In writers
-      If tmp.identity = prmWriterId Then
-        WriteError(cstInternalSource,cstMsgWriterAlreadyDefined, prmWriterId)
-        return
-
-      End If
-
-    Next
+    Var tmpWriter As Internals.clLogWriterEntry
 
 
-    Var tmp As New Internals.clLogWriterEntry(prmWriterId, prmWriter)
-    writers.Append(tmp)
+    tmpWriter = Self.FindWriter(prmWriterId)
+
+    If Not (tmpWriter = Nothing) Then
+      WriteError(cstInternalSource, cstMsgWriterAlreadyDefined, prmWriterId)
+      Return
+
+    End If
+
+
+    tmpWriter = New Internals.clLogWriterEntry(prmWriterId, prmWriter)
+
+    writers.Append(tmpWriter)
 
     If InformWriters Then
       WriteMessage(cstInternalSource, cstMsgAddingWriter, prmWriterId)
@@ -139,8 +142,8 @@ Public Class clLogManager Implements itfLogWriter
       Var TimeStamp As String = DateTime.Now.ToSQLDateTime()
 
       For Each Writer As Internals.clLogWriterEntry In writers
-        If Writer.Enabled And Writer.AcceptSeverity(MessageSeverity) Then
-          Writer.logWriter.AddLogEntry(MessageSeverity, TimeStamp, MessageSource, MessageText)
+        If Writer.EnabledForLogMessage(MessageSeverity) Then
+          Writer.AddLogEntry(MessageSeverity, TimeStamp, MessageSource, MessageText)
 
         End If
 
@@ -156,7 +159,7 @@ Public Class clLogManager Implements itfLogWriter
     Self.RunningTasks = New Dictionary
     Self.TrackedMethods = New Dictionary
 
-    AddWriter(cstInternalWriterId, Self, false)
+    AddLogWriter(cstInternalWriterId, Self, False)
 
     Self.error_limit = 50
     Self.ErrorLimitIsFatal = False
@@ -357,7 +360,7 @@ Public Class clLogManager Implements itfLogWriter
     End If
 
     WriteMessage(cstInternalSource, cstMsgDisableWriter, prmWriterID)
-    writer.Enabled = False
+    writer.Disable()
 
     Return
 
@@ -383,7 +386,7 @@ Public Class clLogManager Implements itfLogWriter
 
     End If
 
-    writer.Enabled = True
+    writer.Enable()
     WriteMessage(cstInternalSource, cstMsgEnableWriter, prmWriterID)
 
     Return
@@ -576,7 +579,8 @@ Public Class clLogManager Implements itfLogWriter
     End If
 
     End Sub
-    Public Sub ResetWriters()
+    ## Remove all writers and restore the default writer
+    Public Sub RemoveAllWriters()
     #
     # Remove all writers
     # Restore the default writer
@@ -584,7 +588,7 @@ Public Class clLogManager Implements itfLogWriter
 
     Self.Writers.Clear()
 
-    Self.AddWriter(cstInternalWriterId, Self, False)
+    Self.AddLogWriter(cstInternalWriterId, Self, False)
 
     Return
     End Sub
@@ -698,7 +702,7 @@ Public Class clLogManager Implements itfLogWriter
     Private Function FindWriter(prmWriterId As string) As Internals.clLogWriterEntry
 
     For Each tmp As Internals.clLogWriterEntry In writers
-      If tmp.Identity = prmWriterId Then
+      If tmp.Identity() = prmWriterId Then
         Return tmp
 
       End If
@@ -719,7 +723,7 @@ Public Class clLogManager Implements itfLogWriter
     Var indexToRemove As Integer = -1
 
     For i As Integer = 0 To writers.LastIndex
-      If writers[i].Identity = prmWriterId Then indexToRemove = i
+      If writers[i].Identity() = prmWriterId Then indexToRemove = i
 
     Next
 
@@ -909,8 +913,8 @@ Public Class clLogManager Implements itfLogWriter
 
     End Sub
     Public Property ExitCode As integer
-    Public Property Consumers() As itfexecutionPerfConsumer
-    Public Sub internal_ShareExecutionPerf(prmEvent As string, prmItem As string, prmNbrCalls As integer, PrmTotalTime As double)
+    Public Property Consumers() As itfRawPerfWriter
+    Private Sub internal_ShareExecutionPerf(prmEvent As string, prmItem As string, prmNbrCalls As integer, PrmTotalTime As double)
     #
     # If the severity of the message is globally authorized, forward the message to each active writer
     #
@@ -921,8 +925,8 @@ Public Class clLogManager Implements itfLogWriter
     Var TimeStamp As String = DateTime.Now.ToSQLDateTime()
 
     For Each Writer As Internals.clLogWriterEntry In writers
-      If Writer.AcceptExecutionPerfs Then
-        Writer.logExecutionPerf.HandleExecutionPerfData(TimeStamp, prmEvent, prmItem, prmNbrCalls, PrmTotalTime)
+      If Writer.EnabledForRawPerf() Then
+        Writer.AddRawPerfData(TimeStamp, prmEvent, prmItem, prmNbrCalls, PrmTotalTime)
 
       End If
 
@@ -930,5 +934,71 @@ Public Class clLogManager Implements itfLogWriter
 
 
     Return
+    End Sub
+    Public Sub AddRawPerfWriter(prmWriterId As string, prmWriter As itfRawPerfWriter)
+    #
+    # Add a raw performance data writer
+    #
+    # Parameters:
+    # - Identifier associated with writer
+    # - allocated raw performance writer
+    #
+    # Returns:
+    # (nothing)
+    #
+
+    Var tmpWriter As Internals.clLogWriterEntry
+
+
+    tmpWriter = Self.FindWriter(prmWriterId)
+
+    If Not (tmpWriter = Nothing) Then
+      WriteError(cstInternalSource, cstMsgWriterAlreadyDefined, prmWriterId)
+      Return
+
+    End If
+
+
+    tmpWriter = New Internals.clLogWriterEntry(prmWriterId, prmWriter)
+
+    writers.Append(tmpWriter)
+
+    Return
+    End Sub
+    Public Sub Reset()
+    #
+    # Internal logWriter
+    #
+
+    #
+    # The warning is incorrect: this method is called since clLogManager implements the default 
+    # logWriter interface.
+    #
+    End Sub
+    ## Calls the reset() method of the selected writer
+    Public Sub ResetWriter(Optional prmWriterID As string = cstinternalWriterId)
+
+    Var writer As Internals.clLogWriterEntry = Self.FindWriter(prmWriterId)
+
+    If writer = Nothing Then
+      WriteError(cstMsgWriterNotFound, prmWriterId)
+      Return
+
+    End If
+
+    writer.Reset()
+
+    Return
+    End Sub
+    ## Calls the reset method of all writers
+    Public Sub ResetAllWriters()
+
+    For Each tmp As Internals.clLogWriterEntry In writers
+      tmp.Reset()
+
+    Next
+
+    Return
+
     End Sub
 End Class

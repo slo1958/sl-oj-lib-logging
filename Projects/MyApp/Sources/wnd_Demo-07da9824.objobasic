@@ -7,8 +7,8 @@ Public Class wnd_Demo Inherits Window
 
     Self.log.UpdateWarningMessageHandling(10, True)
 
-    Self.log.AddWriter("LB01", LogListbox1)
-    Self.log.AddWriter("LB02", LogListbox2)
+    Self.log.AddLogWriter("LB01", LogListbox1)
+    Self.log.AddLogWriter("LB02", LogListbox2)
 
     Return
 
@@ -87,17 +87,11 @@ Public Class wnd_Demo Inherits Window
 
 
   End Sub
-    Sub Button6_Pressed()
-    Var w As New wnd_About
-
-    w.ShowModal(True)
-
-    End Sub
     Sub btn_AddDebugWriter_Pressed()
 
     Var w As New clDebugLogWriter
 
-    log.AddWriter("DBG", w)
+    log.AddLogWriter("DBG", w)
 
 
     End Sub
@@ -119,12 +113,6 @@ Public Class wnd_Demo Inherits Window
     log.WriteWarningWithID("MISPROD", "TestButton2", "Missing product information")
 
 
-
-  End Sub
-  Sub Button7_Pressed()
-    Var w As New wnd_Simul_perfs
-
-    w.ShowModal(True)
 
   End Sub
 End Class

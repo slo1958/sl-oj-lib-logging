@@ -1,0 +1,21 @@
+Public Class wnd_Main Inherits Window
+
+  Sub Button6_Pressed()
+    Var w As New wnd_About
+
+    w.ShowModal(True)
+
+  End Sub
+  Sub Button7_Pressed()
+    Var w As New wnd_Simul_perfs
+
+    w.ShowModal(True)
+
+  End Sub
+  Sub Button8_Pressed()
+    Var w As New wnd_Demo
+
+    w.ShowModal(True)
+
+  End Sub
+End Class

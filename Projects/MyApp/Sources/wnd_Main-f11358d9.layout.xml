@@ -1,0 +1,5 @@
+<Window width="320" height="312" title="Window1" platform="macos">
+  <Button name="Button6" x="40" y="48" width="232" height="30" text="About..." />
+  <Button name="Button7" x="40" y="104" width="232" height="30" text="Show performance tracking" />
+  <Button name="Button8" x="40" y="160" width="232" height="30" text="Show Log Messages" />
+</Window>

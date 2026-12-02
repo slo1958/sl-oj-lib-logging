@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "wnd_Main",
+  "Id": "f11358d9-2f87-4056-955a-0b4fa95dd1ca",
+  "Kind": "Window",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "wnd_Main-f11358d9.objobasic",
+  "LayoutFile": "wnd_Main-f11358d9.layout.xml",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

@@ -1,4 +1,4 @@
-Public Class clTextFilePerfWriter Implements lib_LogManager.itfExecutionPerfConsumer, lib_LogManager.itfLogWriter
+Public Class clTextFilePerfWriter Implements lib_LogManager.itfRawPerfWriter
 
     Public Property field_separator As String
     Public Constructor(the_folder As FileSystemItem, the_file_name As string, Optional TimeStampPlaceHolder As string = "")
@@ -65,15 +65,8 @@ Public Class clTextFilePerfWriter Implements lib_LogManager.itfExecutionPerfCons
     Return Self.file_error
 
     End Function
-    Public Sub AddLogEntry(MessageSeverity As string, MessageTime As string, MessageSource As string, MessageText As string)
-    # Part of the itfLogingWriter interface.
-    # does nothing for a perf writer
 
-    Return
-
-    End Sub
-
-      Sub HandleExecutionPerfData(prmWhen As String, prmEvent As String, prmItem As String, prmNbrCalls As Integer, PrmTotalTime As Double)
+      Sub AddRawPerfData(prmWhen As String, prmEvent As String, prmItem As String, prmNbrCalls As Integer, PrmTotalTime As Double)
 
     Try
 
@@ -95,4 +88,6 @@ Public Class clTextFilePerfWriter Implements lib_LogManager.itfExecutionPerfCons
   Public Const kTotalTime As string = "TotalTime"
   Public Const kWhen As string = "When"
   Public Const kCount As string = "Count"
+    Public Sub Reset()
+    End Sub
 End Class

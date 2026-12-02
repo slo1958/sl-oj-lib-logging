@@ -14,4 +14,6 @@ Public Class clDebugLogWriter Implements lib_LogManager.itfLogWriter
 
 
     End Sub
+    Public Sub Reset()
+    End Sub
 End Class
