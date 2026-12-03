@@ -513,7 +513,12 @@ Public Class clLogManager Implements itfLogWriter
       # Var tottime As Double = p.Duration
       # Var itertime As Double = If(count <= 0, 0, tottime / count)
 
-      WriteStatistics(cstMsgMethodStatistics, prmMethodName, p.Count.ToString(), p.Duration.ToString(FormatForExecutionTime), p.Average().ToString(FormatForExecutionTime))
+      If p.Average() < 0.010 Then
+        WriteStatistics(cstMsgMethodStatisticsMilliSeconds, prmMethodName, p.Count.ToString(), p.Duration.ToString(FormatForExecutionTime), (1000.0 * p.Average()).ToString(FormatForExecutionTime))
+      Else
+        WriteStatistics(cstMsgMethodStatisticsSeconds, prmMethodName, p.Count.ToString(), p.Duration.ToString(FormatForExecutionTime), p.Average().ToString(FormatForExecutionTime))
+
+      End If
 
       internal_ShareExecutionPerf(cstPerfMethodCalls, prmMethodName, p.Count, p.Duration)
 

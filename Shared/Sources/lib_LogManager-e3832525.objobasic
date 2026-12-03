@@ -1,12 +1,12 @@
 Public Module lib_LogManager
 
-Private Const cDefaultFormatExecutionTime as String =" ###,###.000"
+Private Const cDefaultFormatExecutionTime As String = " ###,##0.000"
 Private Const cDefaultFormatNumberParam as String =" -####0.000##"
 Private Const cstInternalSource as String =" Internal"
 Private Const cstInternalWriterId as String =" DEFAULT"
 Private Const cstMsgEndTask as String =" Ending task %0 after %1 second(s)."
 Private Const cstMsgErrorMsgDisabled as String =" Error messages disabled."
-Private Const cstMsgMethodStatistics as String =" Method %0 called %1 time(s), total execution time %2 second(s), average %3 second(s)."
+Private Const cstMsgMethodStatisticsSeconds As String = " Method %0 called %1 time(s), total execution time %2 second(s), average %3 second(s)."
 Private Const cstMsgReachedErrorLimit as String =" Reached maximum number of errors (set to %0)"
 Private Const cstMsgResetErrorCounter as String =" Reset error counter."
 Private Const cstMsgResetWarningCounter as String =" Reset warning counter."
@@ -37,4 +37,5 @@ Private Const cstMsgResetAllWarningCounters As String = " Reset all warning coun
 Private Const cDefaultExitCode As Integer = -1
 Public Const cstPerfEndTask As String = "EndTask"
 Public Const cstPerfMethodCalls As String = "MethodCalls"
+Private Const cstMsgMethodStatisticsMilliSeconds As String = " Method %0 called %1 time(s), total execution time %2 second(s), average %3 millisecond(s)."
 End Module
