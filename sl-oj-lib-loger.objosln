@@ -1,21 +1,21 @@
 {
   "Version": 8,
   "Id": "3590fcf9-bc35-4574-8d73-835e96aa6f8f",
-  "Name": "sl-oj-lib-logging",
-  "LastSavedStudioVersion": "26.11.9",
-  "ActiveProject": "MyApp",
+  "Name": "lib-logging",
+  "LastSavedStudioVersion": "26.12.2",
+  "ActiveProject": "MyTestApp",
   "ApplicationProjectId": "ac8432b7-dc66-40ac-b0db-dc0917ef3196",
   "Projects": [
     {
       "Id": "ac8432b7-dc66-40ac-b0db-dc0917ef3196",
-      "Path": "Projects/MyApp",
-      "Name": "MyApp",
+      "Path": "Projects/MyTestApp",
+      "Name": "MyTestApp",
       "Type": "Desktop"
     }
   ],
   "EmptyFolders": [
-    "sl-lib-logging",
-    "sl-lib-logging/logWriters"
+    "sl-oj-lib-logging",
+    "sl-oj-lib-logging/logWriters"
   ],
   "AiCustomInstructions": ""
 }

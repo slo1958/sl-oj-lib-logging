@@ -402,7 +402,7 @@ lb.ResetAllWriters()
 
 The test project contains a single window, it implements a logWriter based on a listbox. It also show basic use of the library in the event handler associated with each button and checkboxes.
 
-![Screenshot 2026-11-01 at 20.53.04](docimages/Screenshot%202026-11-01%20at%2020.53.04.png)
+![Screenshot 2026-11-01 at 20.53.04](assets/Screenshot%202026-11-01%20at%2020.53.04.png)
 
 The checkbox 'enable writer' demonstrate the effect of the methods EnableWriter() and Disableriter()
 

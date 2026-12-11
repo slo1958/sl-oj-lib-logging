@@ -5,7 +5,7 @@
   "Kind": "Class",
   "BuildScope": "Application",
   "Namespace": "",
-  "Folder": "sl-lib-logging",
+  "Folder": "sl-oj-lib-logging",
   "ParentModule": "Internals",
   "ParentModuleId": "508c9b4d-44be-467e-afd6-dfaccf683c96",
   "AvailableInDesigner": false,
