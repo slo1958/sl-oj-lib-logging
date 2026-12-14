@@ -41,6 +41,7 @@ Public Class wnd_Simul_perfs Inherits Window
 
     End Sub
     Public Sub EmptyMethodInteger(lb As lib_LogManager.clLogManager, prmValue As integer)
+    Pragma unused prmValue
 
     lb.EnterMethod(CurrentMethodName())
 
@@ -186,6 +187,7 @@ Public Class wnd_Simul_perfs Inherits Window
 
     End Sub
     Public Sub EmptyMethodString(lb As lib_LogManager.clLogManager, prmValue As string)
+    Pragma unused prmValue
 
     lb.EnterMethod(CurrentMethodName())
 
@@ -215,6 +217,7 @@ Public Class wnd_Simul_perfs Inherits Window
 
     End Sub
     Public Sub EmptyMethodDouble(lb As lib_LogManager.clLogManager, prmValue As double)
+    Pragma unused prmValue
 
     lb.EnterMethod(CurrentMethodName())
 

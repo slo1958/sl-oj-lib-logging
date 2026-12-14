@@ -57,19 +57,21 @@ Private Class clLogWriterEntry Implements lib_LogManager.itfLogWriter, lib_LogMa
     Self.AcceptedSeverity = Nothing
 
 
+    # Uncomment the code below if are using a version prioir Objo 2026.11.9
+    # (work around limitations in Objo, preventing the call of the proper constructor)
 
-    # work around limitations in Objo, preventing the call of the proper constructor
+    # If writer IsA lib_LogManager.itflogwriter Then
+    # Self.logMessageWriter = lib_LogManager.itflogwriter(Writer)
+    # Self.logRawPerfWriter = Nothing
 
-    If writer IsA lib_LogManager.itflogwriter Then
-      Self.logMessageWriter = lib_LogManager.itflogwriter(Writer)
-      Self.logRawPerfWriter = Nothing
+    # ElseIf writer IsA lib_LogManager.itfrawperfwriter Then
+    # Self.logMessageWriter = Nothing
+    # Self.logRawPerfWriter = lib_LogManager.itfrawperfwriter(Writer)
 
-    ElseIf writer IsA lib_LogManager.itfrawperfwriter Then
-      Self.logMessageWriter = Nothing
-      Self.logRawPerfWriter = lib_LogManager.itfrawperfwriter(Writer)
+    # End If
 
-    End If
-
+    #  Comment the code below if are using a version prioir Objo 2026.11.9
+    Self.logRawPerfWriter = Writer
 
     Return
 
