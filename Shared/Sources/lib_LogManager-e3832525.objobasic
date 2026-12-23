@@ -38,4 +38,7 @@ Private Const cDefaultExitCode As Integer = -1
 Public Const cstPerfEndTask As String = "EndTask"
 Public Const cstPerfMethodCalls As String = "MethodCalls"
 Private Const cstMsgMethodStatisticsMilliSeconds As String = " Method %0 called %1 time(s), total execution time %2 second(s), average %3 millisecond(s)."
+Public Const cstStatisticsDomain As string = "Statistics"
+Public Const cstSummaryDomain As string = "Summary"
+Public Const cstLogManagerDomain As string = "LogManager"
 End Module

@@ -16,7 +16,7 @@ Public Class wnd_Demo Inherits Window
     Sub btn_WriteError_Pressed()
     If Self.log = Nothing Then return
 
-    log.WriteError("TestButton1", "This is an error")
+    log.WriteError("Demo","TestButton1", "This is an error")
 
 
     End Sub
@@ -24,14 +24,14 @@ Public Class wnd_Demo Inherits Window
   Sub btn_WriteWarning_Pressed()
     If Self.log = Nothing Then return
 
-    log.WriteWarning("TestButton2", "This is a warning")
+    log.WriteWarning("Demo","TestButton2", "This is a warning")
 
 
   End Sub
   Sub btn_WriteInfo_Pressed()
     If Self.log = Nothing Then return
 
-    log.WriteInformation("TestButton1", "This is an information message")
+    log.WriteInformation("Demo","TestButton1", "This is an information message")
 
 
   End Sub
@@ -103,14 +103,14 @@ Public Class wnd_Demo Inherits Window
   Sub btn_WriteWarning1_Pressed()
     If Self.log = Nothing Then return
 
-    log.WriteWarningWithID("MISCLI", "TestButton2", "Missing customer info")
+    log.WriteWarningWithID("Demo","MISCLI", "TestButton2", "Missing customer info")
 
 
   End Sub
   Sub btn_WriteWarning2_Pressed()
     If Self.log = Nothing Then return
 
-    log.WriteWarningWithID("MISPROD", "TestButton2", "Missing product information")
+    log.WriteWarningWithID("Demo", "MISPROD", "TestButton2", "Missing product information")
 
 
 

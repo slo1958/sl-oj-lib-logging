@@ -1,5 +1,5 @@
 Public Interface itfLogWriter
 
-    Sub AddLogEntry(MessageSeverity As string, MessageTime As string, MessageSource As string, MessageText As string)
+    Sub AddLogEntry(MessageSeverity As string, MessageDomain as string, MessageTime As string, MessageSource As string, MessageText As string)
       Sub Reset()
 End Interface

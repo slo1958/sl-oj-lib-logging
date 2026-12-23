@@ -1,14 +1,15 @@
 Public Class ListBoxLogWriter Inherits ListBox Implements lib_LogManager.itfLogWriter
 
-    Public Sub AddLogEntry(MessageSeverity As string, MessageTime As string, MessageSource As string, MessageText As string)
+    Public Sub AddLogEntry(MessageSeverity As string, MessageDomain as string, MessageTime As string, MessageSource As string, MessageText As string)
 
 
     Var row As Integer = Self.AddRow()
 
     Self.SetCellText(row, 0) = MessageSeverity
-    Self.SetCellText(row, 1) = MessageTime
-    Self.SetCellText(row, 2) = MessageSource
-    Self.SetCellText(row, 3) = MessageText
+    Self.SetCellText(row, 1) = MessageDomain
+    Self.SetCellText(row, 2) = MessageTime
+    Self.SetCellText(row, 3) = MessageSource
+    Self.SetCellText(row, 4) = MessageText
 
     Self.ScrollToRow(row)
 
@@ -17,14 +18,15 @@ Public Class ListBoxLogWriter Inherits ListBox Implements lib_LogManager.itfLogW
 
     End Sub
     Event Opening()
-    Self.ColumnCount = 4
+    Self.ColumnCount = 5
 
     Self.HasHeaders = True
 
     Self.SetHeaderText(0) = kSeverity
-    Self.SetHeaderText(1) = kWhen
-    Self.SetHeaderText(2) = kWho
-    Self.SetHeaderText(3) = kMessage
+    Self.SetHeaderText(1) = kDomain
+    Self.SetHeaderText(2) = kWhen
+    Self.SetHeaderText(3) = kWho
+    Self.SetHeaderText(4) = kMessage
 
     RaiseEvent Opening()
 
@@ -36,4 +38,5 @@ Public Class ListBoxLogWriter Inherits ListBox Implements lib_LogManager.itfLogW
     Event Opening()
       Public Sub Reset()
       End Sub
+      Public Const kDomain As string = "Domain"
 End Class

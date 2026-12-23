@@ -39,6 +39,7 @@ Public Class clTextFileLogWriter Implements lib_LogManager.itfLogWriter
 
       Var field_names() As String
       field_names.Append(kWhen)
+      field_names.Append(kDomain)
       field_names.Append(kWho)
       field_names.Append(kSeverity)
       field_names.Append(kMessage)
@@ -67,12 +68,12 @@ Public Class clTextFileLogWriter Implements lib_LogManager.itfLogWriter
     Return Self.file_error
 
     End Function
-    Public Sub AddLogEntry(MessageSeverity As string, MessageTime As string, MessageSource As string, MessageText As string)
+    Public Sub AddLogEntry(MessageSeverity As string, MessageDomain as string, MessageTime As string, MessageSource As string, MessageText As string)
     # Part of the itfLogingWriter interface.
 
     Try
 
-      Var tmp_line() As String = [MessageTime, MessageSource, MessageSeverity, MessageText]
+      Var tmp_line() As String = [MessageTime, MessageDomain, MessageSource, MessageSeverity, MessageText]
       Var Text As String = tmp_line.Join(field_separator)
 
       file_path.AppendLine(text)
@@ -89,4 +90,5 @@ Public Class clTextFileLogWriter Implements lib_LogManager.itfLogWriter
     End Sub
     Public Sub Reset()
     End Sub
+  Public Const kDomain As string = "Domain"
 End Class

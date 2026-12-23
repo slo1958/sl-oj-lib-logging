@@ -22,8 +22,8 @@ Public Class clExternalListboxPerfWriter Implements lib_LogManager.itfRawPerfWri
 
     Return
     End Sub
-    Public Sub AddLogEntry(MessageSeverity As string, MessageTime As string, MessageSource As string, MessageText As string)
-    Pragma Unused MessageSeverity, MessageTime, MessageSource, MessageText
+    Public Sub AddLogEntry(MessageSeverity As string, MessageDomain as string, MessageTime As string, MessageSource As string, MessageText As string)
+    Pragma Unused MessageSeverity, MessageDomain, MessageTime, MessageSource, MessageText
 
     Return
 

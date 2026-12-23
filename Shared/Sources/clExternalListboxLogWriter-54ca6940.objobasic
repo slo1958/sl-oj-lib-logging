@@ -7,14 +7,15 @@ Public Class clExternalListboxLogWriter Implements lib_LogManager.itfLogWriter
     End Constructor
     Public Property lb As Listbox
     Public Sub Reset()
-    Self.lb.ColumnCount = 4
+    Self.lb.ColumnCount = 5
 
     Self.lb.HasHeaders = True
 
     Self.lb.SetHeaderText(0) = kSeverity
-    Self.lb.SetHeaderText(1) = kWhen
-    Self.lb.SetHeaderText(2) = kWho
-    Self.lb.SetHeaderText(3) = kMessage
+    Self.lb.SetHeaderText(1) = kDomain
+    Self.lb.SetHeaderText(2) = kWhen
+    Self.lb.SetHeaderText(3) = kWho
+    Self.lb.SetHeaderText(4) = kMessage
 
     lb.RemoveAllRows()
 
@@ -24,15 +25,16 @@ Public Class clExternalListboxLogWriter Implements lib_LogManager.itfLogWriter
     Public Const kSeverity As string = "Severity"
     Public Const kWhen As string = "When"
     Public Const kWho As string = "Who"
-    Public Sub AddLogEntry(MessageSeverity As string, MessageTime As string, MessageSource As string, MessageText As string)
+    Public Sub AddLogEntry(MessageSeverity As string, MessageDomain as string, MessageTime As string, MessageSource As string, MessageText As string)
 
 
     Var row As Integer = Self.lb.AddRow()
 
     Self.lb.SetCellText(row, 0) = MessageSeverity
-    Self.lb.SetCellText(row, 1) = MessageTime
-    Self.lb.SetCellText(row, 2) = MessageSource
-    Self.lb.SetCellText(row, 3) = MessageText
+    Self.lb.SetCellText(row, 1) = MessageDomain
+    Self.lb.SetCellText(row, 2) = MessageTime
+    Self.lb.SetCellText(row, 3) = MessageSource
+    Self.lb.SetCellText(row, 4) = MessageText
 
     Self.lb.ScrollToRow(row)
 
@@ -40,4 +42,5 @@ Public Class clExternalListboxLogWriter Implements lib_LogManager.itfLogWriter
 
 
     End Sub
+  Public Const kDomain As string = "Domain"
 End Class

@@ -1,0 +1,61 @@
+Private Class clDomainFilter
+
+    Constructor()
+
+    Self.mDomainDict = New Dictionary
+    Self.mDefaultMode = True
+
+    End Constructor
+    Public Sub UpdateAcceptedDomain(prmDomain As string, prmAllowOutput As Boolean)
+    Var tmpDomain As String = prmDomain.Trim()
+
+    If tmpDomain.Length = 0 Then Return
+    If Self.mDomainList.IndexOf(tmpDomain) < 0 Then
+      Self.mDomainList.Append(tmpDomain)
+
+    End If
+
+    Self.mDomainDict.Value(tmpDomain) = prmAllowOutput
+
+    Return
+
+    End Sub
+    Private Property mDomainDict As Dictionary
+    Private Property mDomainList() As String
+    Public Function AcceptDomain(prmDomainToTest As string) As Boolean
+
+    If mDomainList.Count = 0 Then Return Self.mDefaultMode
+
+    For Each k As String In mDomainDict.Keys
+      Var temp As String
+
+      If k.Length <= prmDomainToTest.Length Then
+        temp = prmDomainToTest.left(k.Length)
+
+        If temp = k Then Return Self.mDomainDict.Value(k)
+
+      End If
+
+    Next
+
+    Return Self.mDefaultMode
+
+
+    End Function
+    Public Sub SetDefaultMode(prmAllowOutput As Boolean)
+
+    Self.mDefaultMode = prmAllowOutput
+
+    Return
+
+    End Sub
+    Private Property mDefaultMode As Boolean
+    Public Sub ResetAcceptedDomain()
+
+    Self.mDomainList.Clear()
+    Self.mDomainDict = New Dictionary
+
+    Return
+
+    End Sub
+End Class

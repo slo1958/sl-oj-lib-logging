@@ -41,7 +41,7 @@ The library uses classes called logWriter, implementing the itfLogWriter interfa
 
 
 ```objo
-Sub AddLogEntry(MessageSeverity As string, MessageTime As string, MessageSource As string, MessageText As string)
+Sub AddLogEntry(MessageDomain as string, MessageSeverity As string, MessageTime As string, MessageSource As string, MessageText As string)
 
 Sub Reset()
 ```
@@ -50,6 +50,7 @@ Parameters of AddLogEntry
 
 |   Parameter |Description  |
 |----|---|
+|MessageDomain|Which 'area' the message is coming from|
 | MessageSeverity |Severity of the message |
 | MessageTime | When the message was handled by the logManager |
 | MessageSource | Who sent the message  |
@@ -63,14 +64,15 @@ The example program constains a class name ListBoxLogWriter.
 The Opening event handler of this class contains the following code to configure the listbox:
 
 ```objo
-Self.ColumnCount = 4
+Self.ColumnCount = 5
 
 Self.HasHeaders = True
 
 Self.SetHeaderText(0) = kSeverity
-Self.SetHeaderText(1) = kWhen
-Self.SetHeaderText(2) = kWho
-Self.SetHeaderText(3) = kMessage
+Self.SetHeaderText(1) = kDomain
+Self.SetHeaderText(2) = kWhen
+Self.SetHeaderText(3) = kWho
+Self.SetHeaderText(4) = kMessage
 
 RaiseEvent Opening()
 
@@ -81,9 +83,10 @@ It implements the method AddLogEntry(), one of the method required by the itfLog
 Var row As Integer = Self.AddRow()
 
 Self.SetCellText(row, 0) = MessageSeverity
-Self.SetCellText(row, 1) = MessageTime
-Self.SetCellText(row, 2) = MessageSource
-Self.SetCellText(row, 3) = MessageText
+Self.SetCellText(row, 1) = MessageDomain
+Self.SetCellText(row, 2) = MessageTime
+Self.SetCellText(row, 3) = MessageSource
+Self.SetCellText(row, 4) = MessageText
 
 Self.ScrollToRow(row)
 
@@ -139,18 +142,18 @@ log.EnableWriter(cstInternalWriterId)
 #### Writing a simple message
 
 ```objo
-log.WriteMessage("TestButton1", "This is an information message")
+log.WriteMessage("Demo","TestButton1", "This is an information message")
 ```
 
 #### Writing a message with template and parameters
 
 ```objo
-log.WriteMessage("TestButton1", "Customer %0 has no name",CustomerID)
+log.WriteMessage("Demo","TestButton1", "Customer %0 has no name",CustomerID)
 ```
 or better
 
 ```objo
-log.WriteMessage("TestButton1", MsgCustomerNoName ,CustomerID)
+log.WriteMessage("Demo","TestButton1", MsgCustomerNoName ,CustomerID)
 ```
 with constant MsgCustomerNoName defined as "Customer %0 has no name".
 
@@ -302,7 +305,7 @@ The logManager() is informed that a task is started by a call to StartTask(taskn
 | Method   | Purpose |
 |---------------|---------------|
 | StartTask()   | Register the start of a task |
-| EndTask()   | Register the end of a task |
+| EndTask()   | Register the end of a task, returns the execution time |
 
 Example
 
@@ -383,7 +386,7 @@ Description of event
 
 ![Screenshot 2026-12-02 at 16.08.44](assets/Screenshot%202026-12-02%20at%2016.08.44.png)
 
-The first listbox in a logWriter, the second listbox is a rawPerWriter. Both writers are registered :
+The first listbox in a logWriter, the second listbox is a rawPerWriter. Note that the logWriter does not display the domain of the messages. Both writers are registered :
 
 ```objo
 lb = lib_LogManager.clLogManager.GetDefaultLogingSupport()

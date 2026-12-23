@@ -1,30 +1,15 @@
 Private Class clSeverityFilter
 
-    Constructor()
+    Private Property mAcceptedSeverity As dictionary
+    Public Function AcceptSeverity(prmSeverityLevel As string) As Boolean
 
-    Self.AcceptedSeverity = New Dictionary
+    If mAcceptedSeverity = Nothing Then Return False
 
-    Self.AcceptedSeverity.Value(cstSeverityFatalError) = True
-    Self.AcceptedSeverity.Value(cstSeverityError) = True
-    Self.AcceptedSeverity.Value(cstSeverityWarning) = True
-    Self.AcceptedSeverity.Value(cstSeverityMessage) = True
-    Self.AcceptedSeverity.Value(cstSeverityInformation) = True
-    Self.AcceptedSeverity.Value(cstSeverityStatistics) = True
-    Self.AcceptedSeverity.Value(cstSeveritySummary) = True
-    Self.AcceptedSeverity.Value(cstSeverityDebug) = True
-
-    Return
-    End Constructor
-    Private Property AcceptedSeverity As dictionary
-    Public Function AcceptSeverity(SeverityLevel As string) As Boolean
-
-    If AcceptedSeverity = Nothing Then Return False
-
-    Return Self.AcceptedSeverity.Value(SeverityLevel)
+    Return Self.mAcceptedSeverity.Value(prmSeverityLevel)
 
 
     End Function
-    Public Sub UpdateSeverityFilter(SeverityLevel As string, AllowOutput As Boolean)
+    Public Sub UpdateSeverityFilter(prmSeverityLevel As string, prmAllowOutput As Boolean)
     #
     # Update the severity filter on severity level
     # This filter is applied before forwarding messages to all writers
@@ -37,7 +22,24 @@ Private Class clSeverityFilter
     # Returns:
     # (nothing)
     #
-    Self.AcceptedSeverity.Value(SeverityLevel) = AllowOutput
+    Self.mAcceptedSeverity.Value(prmSeverityLevel) = prmAllowOutput
 
+    End Sub
+    Constructor()
+    Self.mAcceptedSeverity = New Dictionary
+    self.ResetFilters()
+    End Constructor
+    Public Sub ResetFilters()
+
+    Self.mAcceptedSeverity.Value(cstSeverityFatalError) = True
+    Self.mAcceptedSeverity.Value(cstSeverityError) = True
+    Self.mAcceptedSeverity.Value(cstSeverityWarning) = True
+    Self.mAcceptedSeverity.Value(cstSeverityMessage) = True
+    Self.mAcceptedSeverity.Value(cstSeverityInformation) = True
+    Self.mAcceptedSeverity.Value(cstSeverityStatistics) = True
+    Self.mAcceptedSeverity.Value(cstSeveritySummary) = True
+    Self.mAcceptedSeverity.Value(cstSeverityDebug) = True
+
+    Return
     End Sub
 End Class

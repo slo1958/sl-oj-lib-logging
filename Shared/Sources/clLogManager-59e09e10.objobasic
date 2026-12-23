@@ -19,7 +19,7 @@ Public Class clLogManager Implements itfLogWriter
     tmpWriter = Self.FindWriter(prmWriterId)
 
     If Not (tmpWriter = Nothing) Then
-      WriteError(cstInternalSource, cstMsgWriterAlreadyDefined, prmWriterId)
+      WriteError(cstLogManagerDomain, "AddLogWriter", cstMsgWriterAlreadyDefined, prmWriterId)
       Return
 
     End If
@@ -30,14 +30,15 @@ Public Class clLogManager Implements itfLogWriter
     writers.Append(tmpWriter)
 
     If InformWriters Then
-      WriteMessage(cstInternalSource, cstMsgAddingWriter, prmWriterId)
+      WriteMessage(cstLogManagerDomain, "AddLogWriter", cstMsgAddingWriter, prmWriterId)
+
     End If
 
-    return
+    Return
     End Sub
     ## test
     ##
-    Public Sub WriteError(MessageSource As string, MessageText As string, ParamArray MessageParameters As String)
+    Public Sub WriteError(MessageDomain As string, MessageSource As string, MessageText As string, ParamArray MessageParameters As String)
     #
     # Write an error message
     # The message may contain place holder %0, %1, ... replaced by corresponding parameters
@@ -60,15 +61,15 @@ Public Class clLogManager Implements itfLogWriter
 
     ElseIf Self.error_counter = Self.error_limit Then
       If ErrorLimitIsFatal Then
-        writeFatalError(MessageSource, cstMsgReachedErrorLimit, Self.error_limit.ToString())
+        writeFatalError(MessageDomain, MessageSource, cstMsgReachedErrorLimit, Self.error_limit.ToString())
 
       Else
-        internal_WriteMessage(MessageSource, cstSeverityWarning, cstMsgErrorMsgDisabled)
+        internal_WriteMessage(MessageDomain, MessageSource, cstSeverityWarning, cstMsgErrorMsgDisabled)
 
       End If
 
     Else
-      internal_WriteMessage(MessageSource, cstSeverityError, internal_ProcessParameters(MessageText, MessageParameters))
+      internal_WriteMessage(MessageDomain, MessageSource, cstSeverityError, internal_ProcessParameters(MessageText, MessageParameters))
 
     End If
 
@@ -77,7 +78,7 @@ Public Class clLogManager Implements itfLogWriter
     Public Property Writers() As internals.clLogWriterEntry
     Protected Property error_counter As integer
     Protected Property error_limit As integer
-    Public Sub WriteFatalError(MessageSource As string, MessageText As string, ParamArray MessageParameters As string)
+    Public Sub WriteFatalError(MessageDomain As string, MessageSource As string, MessageText As string, ParamArray MessageParameters As String)
     #
     # Write a fatal error message
     # The message may contain place holder %0, %1, ... replaced by corresponding parameters. Processing stops after sending the message to all writers.
@@ -91,7 +92,7 @@ Public Class clLogManager Implements itfLogWriter
     # (nothing)
     #
 
-    internal_WriteMessage(MessageSource, cstSeverityFatalError, internal_ProcessParameters(MessageText, MessageParameters))
+    internal_WriteMessage(MessageDomain, MessageSource, cstSeverityFatalError, internal_ProcessParameters(MessageText, MessageParameters))
 
     System.Quit(Self.ExitCode)
 
@@ -130,7 +131,7 @@ Public Class clLogManager Implements itfLogWriter
 
     End Function
     ## Add a timestamp and forward the message to the writers
-    Private Sub internal_WriteMessage(MessageSource As string, MessageSeverity As string, MessageText As string)
+    Private Sub internal_WriteMessage(MessageDomain As string, MessageSource As string, MessageSeverity As string, MessageText As string)
     #
     # If the severity of the message is globally authorized, forward the message to each active writer
     #
@@ -143,7 +144,7 @@ Public Class clLogManager Implements itfLogWriter
 
       For Each Writer As Internals.clLogWriterEntry In writers
         If Writer.EnabledForLogMessage(MessageSeverity) Then
-          Writer.AddLogEntry(MessageSeverity, TimeStamp, MessageSource, MessageText)
+          Writer.AddLogEntry(MessageSeverity, MessageDomain, TimeStamp, MessageSource, MessageText)
 
         End If
 
@@ -185,7 +186,7 @@ Public Class clLogManager Implements itfLogWriter
     Protected Property SendInfoMessageOnWarningReset As boolean
     Protected Property RunningTasks As Dictionary
     Protected Property TrackedMethods As Dictionary
-    Public Sub AddLogEntry(MessageSeverity As string, MessageTime As string, MessageSource As string, MessageText As string)
+    Public Sub AddLogEntry(MessageSeverity As string, MessageDomain as string, MessageTime As string, MessageSource As string, MessageText As string)
     #
     # Internal logWriter
     #
@@ -193,10 +194,10 @@ Public Class clLogManager Implements itfLogWriter
     Var temp As String
 
     If MessageSource.Length > 0 Then
-      temp = MessageTime + ". " + MessageSeverity + " " + MessageText + " from " + MessageSource
+      temp = MessageTime + ". " + MessageDomain + " " + MessageSeverity + " " + MessageText + " from " + MessageSource
 
     Else
-      temp = MessageTime + ". " + MessageSeverity + " " + MessageText
+      temp = MessageTime + ". " + MessageDomain + " " + MessageSeverity + " " + MessageText
 
     End If
 
@@ -225,7 +226,7 @@ Public Class clLogManager Implements itfLogWriter
     End Sub
     Protected Property warning_limit As integer
     Protected Property SendInfoMessageOnErrorReset As boolean
-    Public Sub WriteInformation(MessageSource As string, MessageText As string, ParamArray MessageParameters As String)
+    Public Sub WriteInformation(MessageDomain As string, MessageSource As string, MessageText As string, ParamArray MessageParameters As String)
     #
     # Write an information message
     # The message may contain place holder %0, %1, ... replaced by corresponding parameters
@@ -239,12 +240,12 @@ Public Class clLogManager Implements itfLogWriter
     # (nothing)
     #
 
-    internal_WriteMessage(MessageSource, cstSeverityInformation, internal_ProcessParameters(MessageText, MessageParameters))
+    internal_WriteMessage(MessageDomain, MessageSource, cstSeverityInformation, internal_ProcessParameters(MessageText, MessageParameters))
 
     Return
 
     End Sub
-    Public Sub WriteMessage(MessageSource As string, MessageText As string, ParamArray MessageParameters As String)
+    Public Sub WriteMessage(MessageDomain As string, MessageSource As string, MessageText As string, ParamArray MessageParameters As String)
     #
     # Write an information message
     # The message may contain place holder %0, %1, ... replaced by corresponding parameters
@@ -258,7 +259,7 @@ Public Class clLogManager Implements itfLogWriter
     # (nothing)
     #
 
-    internal_WriteMessage(MessageSource, cstSeverityInformation, internal_ProcessParameters(MessageText, MessageParameters))
+    internal_WriteMessage(MessageDomain, MessageSource,   cstSeverityInformation, internal_ProcessParameters(MessageText, MessageParameters))
 
     Return
 
@@ -277,7 +278,7 @@ Public Class clLogManager Implements itfLogWriter
     # (nothing)
     #
 
-    internal_WriteMessage (cstInternalSource, cstSeverityStatistics, internal_ProcessParameters(MessageText, MessageParameters))
+    internal_WriteMessage(cstStatisticsDomain, cstInternalSource, cstSeverityStatistics, internal_ProcessParameters(MessageText, MessageParameters))
 
     Return
 
@@ -298,13 +299,13 @@ Public Class clLogManager Implements itfLogWriter
     s.Append(warning_counter.ToString())
     s.Append(error_counter.ToString())
 
-    internal_WriteMessage(cstInternalSource, cstSeveritySummary, internal_ProcessParameters(cstMsgStatusMessage, s))
+    internal_WriteMessage(cstSummaryDomain, cstInternalSource, cstSeveritySummary, internal_ProcessParameters(cstMsgStatusMessage, s))
 
 
     Return
 
     End Sub
-    Public Sub WriteWarning(MessageSource As string, MessageText As string, ParamArray MessageParameters As String)
+    Public Sub WriteWarning(MessageDomain As string, MessageSource As string, MessageText As string, ParamArray MessageParameters As String)
     #
     # Write an warning message
     # The message may contain place holder %0, %1, ... replaced by corresponding parameters
@@ -328,11 +329,11 @@ Public Class clLogManager Implements itfLogWriter
       Var ar() As String
       ar.Append(Self.warning_counter.ToString())
 
-      internal_WriteMessage(MessageSource, cstSeverityWarning, internal_ProcessParameters(cstMsgWarningMsgDisabled, ar))
+      internal_WriteMessage(MessageDomain, MessageSource, cstSeverityWarning, internal_ProcessParameters(cstMsgWarningMsgDisabled, ar))
 
 
     Else
-      internal_WriteMessage(MessageSource, cstSeverityWarning, internal_ProcessParameters(MessageText, MessageParameters))
+      internal_WriteMessage(MessageDomain, MessageSource, cstSeverityWarning, internal_ProcessParameters(MessageText, MessageParameters))
 
     End If
 
@@ -354,12 +355,12 @@ Public Class clLogManager Implements itfLogWriter
     Var writer As Internals.clLogWriterEntry = FindWriter(prmWriterId)
 
     If writer = Nothing Then
-      WriteError(cstMsgWriterNotFound, prmWriterId)
+      WriteError(cstLogManagerDomain, "DisableWriter", cstMsgWriterNotFound, prmWriterId)
       Return
 
     End If
 
-    WriteMessage(cstInternalSource, cstMsgDisableWriter, prmWriterID)
+    WriteMessage(cstLogManagerDomain, "DisableWriter", cstMsgDisableWriter, prmWriterID)
     writer.Disable()
 
     Return
@@ -381,13 +382,13 @@ Public Class clLogManager Implements itfLogWriter
     Var writer As Internals.clLogWriterEntry = Self.FindWriter(prmWriterId)
 
     If writer = Nothing Then
-      WriteError(cstMsgWriterNotFound, prmWriterId)
+      WriteError(cstLogManagerDomain, "EnableWriter", cstMsgWriterNotFound, prmWriterId)
       Return
 
     End If
 
     writer.Enable()
-    WriteMessage(cstInternalSource, cstMsgEnableWriter, prmWriterID)
+    WriteMessage(cstLogManagerDomain, "EnableWriter", cstMsgEnableWriter, prmWriterID)
 
     Return
 
@@ -408,7 +409,7 @@ Public Class clLogManager Implements itfLogWriter
     Var tmp As Internals.clTaskTimer = Internals.clTaskTimer(RunningTasks.Lookup(prmTaskID, Nothing))
 
     If tmp = Nothing Then
-      WriteError(cstInternalSource, cstMsgTaskNotFound, prmTaskID, CurrentMethodName())
+      WriteError(cstLogManagerDomain, "EndTask", cstMsgTaskNotFound, prmTaskID, CurrentMethodName())
       Return -1
 
     Else
@@ -420,7 +421,7 @@ Public Class clLogManager Implements itfLogWriter
 
       execTime = tmp.GetExecutionTime()
 
-      WriteInformation(cstInternalSource, cstMsgEndTask, prmTaskID, execTime.ToString(formatForExecutionTime))
+      WriteInformation(cstLogManagerDomain, "EndTask", cstMsgEndTask, prmTaskID, execTime.ToString(formatForExecutionTime))
 
       internal_ShareExecutionPerf(cstPerfEndTask, prmTaskID, 1, execTime)
 
@@ -568,7 +569,7 @@ Public Class clLogManager Implements itfLogWriter
     Self.error_counter = 0
 
     If SendInfoMessageOnErrorReset Then
-      WriteInformation(cstInternalSource, cstMsgResetErrorCounter)
+      WriteInformation(cstLogManagerDomain, "ResetErrorCounter", cstMsgResetErrorCounter)
 
     End If
 
@@ -586,7 +587,7 @@ Public Class clLogManager Implements itfLogWriter
     Self.warning_counter = 0
 
     If SendInfoMessageOnWarningReset Then
-      WriteInformation(cstInternalSource, cstMsgResetWarningCounter)
+      WriteInformation(cstLogManagerDomain,"ResetWarningCounter", cstMsgResetWarningCounter)
 
     End If
 
@@ -617,7 +618,7 @@ Public Class clLogManager Implements itfLogWriter
     #
     Self.error_limit = NewLimit
 
-    WriteInformation(cstInternalSource, cstMsgSetErrorLimit, NewLimit.ToString())
+    WriteInformation(cstLogManagerDomain,"SetErrorLimit", cstMsgSetErrorLimit, NewLimit.ToString())
 
     Return
 
@@ -636,7 +637,7 @@ Public Class clLogManager Implements itfLogWriter
 
     Self.warning_limit = NewLimit
 
-    WriteInformation(cstInternalSource, cstMsgSetWarningLimit, Self.warning_limit.ToString())
+    WriteInformation(cstLogManagerDomain, "SetWarningLimit", cstMsgSetWarningLimit, Self.warning_limit.ToString())
 
     Return
 
@@ -654,7 +655,7 @@ Public Class clLogManager Implements itfLogWriter
     Var tmp As New Internals.clTaskTimer(prmTaskId)
     RunningTasks.Value(prmTaskId) = tmp
 
-    WriteInformation(cstInternalSource, cstMsgStartTask, prmTaskId)
+    WriteInformation(cstLogManagerDomain,"StartTask", cstMsgStartTask, prmTaskId)
 
     Return
 
@@ -701,7 +702,7 @@ Public Class clLogManager Implements itfLogWriter
     Var writer As Internals.clLogWriterEntry = Self.FindWriter(prmWriterId)
 
     If writer = Nothing Then
-      WriteError(cstMsgWriterNotFound, prmWriterId)
+      WriteError(cstLogManagerDomain, "UpdateWriterSeverityFilter", cstMsgWriterNotFound, prmWriterId)
       Return
 
     End If
@@ -727,7 +728,7 @@ Public Class clLogManager Implements itfLogWriter
     Public Sub RemoveWriter(prmWriterId As string)
 
     If prmWriterId = cstInternalWriterId Then
-      WriteError(cstInternalSource, cstMsgCannotRemove, prmWriterId)
+      WriteError(cstLogManagerDomain, "RemoveWriter", cstMsgCannotRemove, prmWriterId)
       Return
 
     End If
@@ -740,10 +741,10 @@ Public Class clLogManager Implements itfLogWriter
     Next
 
     If indexToRemove < 0 Then
-      WriteError(cstInternalSource, cstMsgWriterNotFound, prmWriterId)
+      WriteError(cstLogManagerDomain, "RemoveWriter", cstMsgWriterNotFound, prmWriterId)
 
     Else
-      WriteMessage(cstInternalSource, cstMsgRemovingWriter, prmWriterId)
+      WriteMessage(cstLogManagerDomain, "RemoveWriter", cstMsgRemovingWriter, prmWriterId)
       writers.RemoveAt(indexToRemove)
 
     End If
@@ -772,7 +773,7 @@ Public Class clLogManager Implements itfLogWriter
     End If
 
     End Function
-    Public Sub WriteDebugMessage(MessageSource As string, MessageText As string, ParamArray MessageParameters As String)
+    Public Sub WriteDebugMessage(MessageDomain As string, MessageSource As string, MessageText As string, ParamArray MessageParameters As String)
     #
     # Write an debug message
     # The message may contain place holder %0, %1, ... replaced by corresponding parameters
@@ -789,7 +790,7 @@ Public Class clLogManager Implements itfLogWriter
 
     @If DebugBuild Then
 
-      internal_WriteMessage(MessageSource, cstSeverityDebug, internal_ProcessParameters(MessageText, MessageParameters))
+      internal_WriteMessage(MessageDomain, MessageSource, cstSeverityDebug, internal_ProcessParameters(MessageText, MessageParameters))
 
     @EndIf
 
@@ -829,7 +830,7 @@ Public Class clLogManager Implements itfLogWriter
     Return
 
     End Sub
-    Public Sub WriteWarningWithID(WarningID As string, MessageSource As string, MessageText As string, ParamArray MessageParameters As String)
+    Public Sub WriteWarningWithID(MessageDomain As string, WarningID As string, MessageSource As string, MessageText As string, ParamArray MessageParameters As String)
     #
     # Write an warning message
     # The message may contain place holder %0, %1, ... replaced by corresponding parameters
@@ -864,11 +865,11 @@ Public Class clLogManager Implements itfLogWriter
       ar.Append(WarningID)
       ar.Append(tempCounter.ToString())
 
-      internal_WriteMessage(MessageSource, cstSeverityWarning, internal_ProcessParameters(cstMsgWarningWithIDMsgDisabled, ar))
+      internal_WriteMessage(MessageDomain, MessageSource, cstSeverityWarning, internal_ProcessParameters(cstMsgWarningWithIDMsgDisabled, ar))
 
 
     Else
-      internal_WriteMessage(MessageSource, cstSeverityWarning, internal_ProcessParameters(MessageText, MessageParameters))
+      internal_WriteMessage(MessageDomain, MessageSource, cstSeverityWarning, internal_ProcessParameters(MessageText, MessageParameters))
 
     End If
 
@@ -900,7 +901,7 @@ Public Class clLogManager Implements itfLogWriter
     End If
 
     If SendInfoMessageOnWarningReset Then
-      WriteInformation(cstInternalSource, cstMsgResetWarningCounterForID, WarningID)
+      WriteInformation(cstLogManagerDomain,"ResetWarningCounterForID", cstMsgResetWarningCounterForID, WarningID)
 
     End If
 
@@ -919,7 +920,7 @@ Public Class clLogManager Implements itfLogWriter
     Self.WarningCounterByID = New Dictionary
 
     If SendInfoMessageOnWarningReset Then
-      WriteInformation(cstInternalSource, cstMsgResetAllWarningCounters)
+      WriteInformation(cstLogManagerDomain, "ResetAllWarningCounters", cstMsgResetAllWarningCounters)
 
     End If
 
@@ -965,7 +966,7 @@ Public Class clLogManager Implements itfLogWriter
     tmpWriter = Self.FindWriter(prmWriterId)
 
     If Not (tmpWriter = Nothing) Then
-      WriteError(cstInternalSource, cstMsgWriterAlreadyDefined, prmWriterId)
+      WriteError(cstLogManagerDomain, "AddRawPerfWriter", cstMsgWriterAlreadyDefined, prmWriterId)
       Return
 
     End If
@@ -993,7 +994,7 @@ Public Class clLogManager Implements itfLogWriter
     Var writer As Internals.clLogWriterEntry = Self.FindWriter(prmWriterId)
 
     If writer = Nothing Then
-      WriteError(cstMsgWriterNotFound, prmWriterId)
+      WriteError(cstLogManagerDomain, "ResetWriter", cstMsgWriterNotFound, prmWriterId)
       Return
 
     End If
@@ -1009,6 +1010,56 @@ Public Class clLogManager Implements itfLogWriter
       tmp.Reset()
 
     Next
+
+    Return
+
+    End Sub
+    Public Sub UpdateWriterDomainFilter(prmWriterId As string, prmDomain As string, prmAllowOutput As Boolean)
+    #
+    # Update the severity filter on severity level for a given writer
+    #
+    # Parameters:
+    # - Identifier of the writer to be updated
+    # - domain to filter 
+    # - enabled/ disable forwarding message of the given severity to the writers
+    #
+    # Returns:
+    # (nothing)
+    #
+
+    Var writer As Internals.clLogWriterEntry = Self.FindWriter(prmWriterId)
+
+    If writer = Nothing Then
+      WriteError(cstLogManagerDomain, "UpdateWriterDomainFilter", cstMsgWriterNotFound, prmWriterId)
+      Return
+
+    End If
+
+    writer.UpdateAcceptedDomain(prmDomain, prmAllowOutput)
+
+    Return
+
+    End Sub
+    Public Sub ResetWriteDomainFilter(prmWriterId As string)
+    #
+    # Reset the domain filter  for a given writer
+    #
+    # Parameters:
+    # - Identifier of the writer to be updated
+    #
+    # Returns:
+    # (nothing)
+    #
+
+    Var writer As Internals.clLogWriterEntry = Self.FindWriter(prmWriterId)
+
+    If writer = Nothing Then
+      WriteError(cstLogManagerDomain, "ResetWriteDomainFilter", cstMsgWriterNotFound, prmWriterId)
+      Return
+
+    End If
+
+    writer.ResetDomainFilter()
 
     Return
 

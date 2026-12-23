@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clDomainFilter",
+  "Id": "72b264a9-ccc0-4f70-a029-9f5424c33b1b",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-logging",
+  "ParentModule": "Internals",
+  "ParentModuleId": "508c9b4d-44be-467e-afd6-dfaccf683c96",
+  "AvailableInDesigner": false,
+  "CodeFile": "clDomainFilter-72b264a9.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

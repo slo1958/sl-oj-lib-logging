@@ -1,6 +1,6 @@
 Private Class clLogWriterEntry Implements lib_LogManager.itfLogWriter, lib_LogManager.itfRawPerfWriter
 
-    Public Property mIdentity As String
+    Private Property mIdentity As String
     Private Property mEnabled As Boolean
     Private Property logMessageWriter As itfLogWriter
     Public Constructor(WriterID As string, Writer As itfLogWriter)
@@ -11,6 +11,7 @@ Private Class clLogWriterEntry Implements lib_LogManager.itfLogWriter, lib_LogMa
     Self.logRawPerfWriter = Nothing
 
     Self.AcceptedSeverity = New clSeverityFilter
+    Self.mDomainFilter = New clDomainFilter
 
     # work around limitations in Objo, preventing the call of the proper constructor
 
@@ -29,9 +30,9 @@ Private Class clLogWriterEntry Implements lib_LogManager.itfLogWriter, lib_LogMa
 
     End Constructor
     Private Property AcceptedSeverity As Internals.clSeverityFilter
-    Public Sub UpdateSeverityFilter(SeverityLevel As string, AllowOutput As Boolean)
+    Public Sub UpdateSeverityFilter(prmSeverityLevel As string, prmAllowOutput As Boolean)
 
-    Self.AcceptedSeverity.UpdateSeverityFilter(SeverityLevel, AllowOutput)
+    Self.AcceptedSeverity.UpdateSeverityFilter(prmSeverityLevel, prmAllowOutput)
     End Sub
     Public Function AcceptSeverity(MessageSeverity As string) As Boolean
 
@@ -55,6 +56,7 @@ Private Class clLogWriterEntry Implements lib_LogManager.itfLogWriter, lib_LogMa
     Self.logRawPerfWriter = Writer
 
     Self.AcceptedSeverity = Nothing
+    Self.mDomainFilter = Nothing
 
 
     # Uncomment the code below if are using a version prioir Objo 2026.11.9
@@ -77,11 +79,11 @@ Private Class clLogWriterEntry Implements lib_LogManager.itfLogWriter, lib_LogMa
 
     End Constructor
 
-      Sub AddLogEntry(MessageSeverity As String, MessageTime As String, MessageSource As String, MessageText As String)
+      Sub AddLogEntry(MessageSeverity As string, MessageDomain as string, MessageTime As string, MessageSource As string, MessageText As string)
     If Self.logMessageWriter = Nothing Then Return
 
-    If Self.mEnabled And Self.AcceptSeverity(MessageSeverity) Then
-      Self.logMessageWriter.AddLogEntry(MessageSeverity, MessageTime, MessageSource, MessageText)
+    If Self.mEnabled And Self.AcceptSeverity(MessageSeverity) And Self.AcceptDomain(MessageDomain) Then
+      Self.logMessageWriter.AddLogEntry(MessageSeverity, MessageDomain, MessageTime, MessageSource, MessageText)
 
     End If
 
@@ -139,4 +141,31 @@ Private Class clLogWriterEntry Implements lib_LogManager.itfLogWriter, lib_LogMa
     Return Self.mIdentity
 
     End Function
+    Private Property mDomainFilter As internals.clDomainFilter
+    Public Function AcceptDomain(MessageDomain As string) As Boolean
+
+    Try
+      Return mDomainFilter.AcceptDomain(MessageDomain)
+
+    Catch e As Exception
+      Print("Error: " + e.Message)
+      Return False
+
+    End Try
+
+    End Function
+    Public Sub UpdateAcceptedDomain(prmDomain As string, prmAllowOutput As Boolean)
+
+    Self.mDomainFilter.UpdateAcceptedDomain(prmDomain, prmAllowOutput)
+
+    End Sub
+    Public Sub ResetSeverityFilter()
+    Self.AcceptedSeverity.ResetFilters()
+
+    End Sub
+    Public Sub ResetDomainFilter()
+
+    Self.mDomainFilter.ResetAcceptedDomain()
+
+    End Sub
 End Class
