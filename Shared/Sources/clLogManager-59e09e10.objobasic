@@ -393,7 +393,7 @@ Public Class clLogManager Implements itfLogWriter
 
 
     End Sub
-    Public Sub EndTask(prmTaskID As string)
+    Public Function EndTask(prmTaskID As string) As Double
     #
     # Register the end of a task. 
     # This causes a message To be send To the writers, with execution time.
@@ -403,25 +403,32 @@ Public Class clLogManager Implements itfLogWriter
     # - name of the task
     #
     # Returns:
-    # (nothing)
+    # - execution time
     #
     Var tmp As Internals.clTaskTimer = Internals.clTaskTimer(RunningTasks.Lookup(prmTaskID, Nothing))
 
     If tmp = Nothing Then
       WriteError(cstInternalSource, cstMsgTaskNotFound, prmTaskID, CurrentMethodName())
+      Return -1
 
     Else
+      Var execTime As Double
+
       tmp.Done()
 
       RunningTasks.Remove(prmTaskId)
 
-      WriteInformation(cstInternalSource, cstMsgEndTask, prmTaskID, tmp.GetExecutionTime().ToString(formatForExecutionTime))
+      execTime = tmp.GetExecutionTime()
 
-      internal_ShareExecutionPerf(cstPerfEndTask, prmTaskID, 1, tmp.GetExecutionTime())
+      WriteInformation(cstInternalSource, cstMsgEndTask, prmTaskID, execTime.ToString(formatForExecutionTime))
+
+      internal_ShareExecutionPerf(cstPerfEndTask, prmTaskID, 1, execTime)
+
+      Return execTime
 
     End If
 
-    End Sub
+    End Function
     Protected Property FormatForExecutionTime As String
     Public Sub EndAllTasks()
     #
