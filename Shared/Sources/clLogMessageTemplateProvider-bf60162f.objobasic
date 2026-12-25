@@ -2,15 +2,18 @@ Public Class clLogMessageTemplateProvider Implements lib_LogManager.itfMessageTe
 
 
       Function Count() As Integer
-    Throw New RuntimeException("Not implemented: Count")
+    return 0
       End Function
 
       Function LastIndex() As Integer
-    Throw New RuntimeException("Not implemented: LastIndex")
+    return -1
       End Function
 
       Function Template(prmTemplateIndex As Integer) As String
-    Throw New RuntimeException("Not implemented: Template")
+    Pragma unused prmTemplateIndex
+
+    Return ""
+
       End Function
     Constructor()
     End Constructor
