@@ -1,0 +1,6 @@
+Public Interface itfMessageTemplateProvider
+
+    Function Count() As integer
+      Function LastIndex() As integer
+        Function Template(prmTemplateIndex As integer) As string
+End Interface

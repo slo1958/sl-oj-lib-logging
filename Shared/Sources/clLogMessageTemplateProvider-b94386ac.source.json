@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clLogMessageTemplateProvider",
+  "Id": "b94386ac-7655-458e-8bb2-1424ded10ee4",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-logging",
+  "ParentModule": "Internals",
+  "ParentModuleId": "508c9b4d-44be-467e-afd6-dfaccf683c96",
+  "AvailableInDesigner": false,
+  "CodeFile": "clLogMessageTemplateProvider-b94386ac.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

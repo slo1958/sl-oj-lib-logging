@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "itfMessageTemplateProvider",
+  "Id": "e8abf9c3-ab8a-4671-af88-4625ecfed98f",
+  "Kind": "Interface",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-logging",
+  "ParentModule": "lib_LogManager",
+  "ParentModuleId": "e3832525-499e-4d7f-90e7-ed3db6338a38",
+  "AvailableInDesigner": false,
+  "CodeFile": "itfMessageTemplateProvider-e8abf9c3.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}
