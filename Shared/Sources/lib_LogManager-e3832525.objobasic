@@ -81,4 +81,34 @@ Public Const cstLogManagerDomain As string = "LogManager"
 
   End Select
   End Function
+  Public Function StringToSeverity(prmSeverity As String) As Severity
+
+  Select Case prmSeverity
+
+    Case cstSeverityMessage
+      Return Severity.Message
+
+    Case cstSeverityInformation
+      Return Severity.Information
+
+    Case cstSeverityWarning
+      Return Severity.Warning
+
+    Case cstSeverityError
+      Return Severity.Error
+
+    Case cstSeverityFatalError
+      Return Severity.FatalError
+
+    Case cstSeverityDebug
+      Return Severity.Debug
+
+    Case cstSeverityStatistics
+      Return Severity.Statistics
+
+    Case cstSeveritySummary
+      Return Severity.Summary
+
+  End Select
+  End Function
 End Module

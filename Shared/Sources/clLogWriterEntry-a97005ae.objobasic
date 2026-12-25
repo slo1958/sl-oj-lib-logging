@@ -1,4 +1,4 @@
-Private Class clLogWriterEntry Implements lib_LogManager.itfLogWriter, lib_LogManager.itfRawPerfWriter
+Private Class clLogWriterEntry 
 
     Private Property mIdentity As String
     Private Property mEnabled As Boolean
@@ -34,7 +34,7 @@ Private Class clLogWriterEntry Implements lib_LogManager.itfLogWriter, lib_LogMa
 
     Self.AcceptedSeverity.UpdateSeverityFilter(prmSeverityLevel, prmAllowOutput)
     End Sub
-    Public Function AcceptSeverity(MessageSeverity As string) As Boolean
+    Public Function AcceptSeverity(MessageSeverity As Severity) As Boolean
 
     Try
       Return AcceptedSeverity.AcceptSeverity(MessageSeverity)
@@ -79,17 +79,18 @@ Private Class clLogWriterEntry Implements lib_LogManager.itfLogWriter, lib_LogMa
 
     End Constructor
 
-      Sub AddLogEntry(MessageSeverity As string, MessageDomain as string, MessageTime As string, MessageSource As string, MessageText As string)
+    Public Sub AddLogEntry(MessageSeverity As Severity, MessageDomain As string, MessageTime As string, MessageSource As string, MessageText As string)
     If Self.logMessageWriter = Nothing Then Return
 
     If Self.mEnabled And Self.AcceptSeverity(MessageSeverity) And Self.AcceptDomain(MessageDomain) Then
-      Self.logMessageWriter.AddLogEntry(MessageSeverity, MessageDomain, MessageTime, MessageSource, MessageText)
+      Var tempSeverity As String = SeverityToString(MessageSeverity)
+      Self.logMessageWriter.AddLogEntry(tempSeverity, MessageDomain, MessageTime, MessageSource, MessageText)
 
     End If
 
     Return
 
-      End Sub
+    End Sub
 
       Sub Reset()
 
@@ -119,7 +120,7 @@ Private Class clLogWriterEntry Implements lib_LogManager.itfLogWriter, lib_LogMa
 
     return
     End Sub
-    Public Function EnabledForLogMessage(MessageSeverity As String) As Boolean
+    Public Function EnabledForLogMessage(MessageSeverity As Severity) As Boolean
 
     If Not mEnabled Then Return False
     If Self.logMessageWriter = Nothing Then Return False

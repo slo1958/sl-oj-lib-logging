@@ -1,7 +1,7 @@
 Private Class clSeverityFilter
 
     Private Property mAcceptedSeverity As dictionary
-    Public Function AcceptSeverity(prmSeverityLevel As string) As Boolean
+    Public Function AcceptSeverity(prmSeverityLevel As Severity) As Boolean
 
     If mAcceptedSeverity = Nothing Then Return False
 
@@ -22,7 +22,8 @@ Private Class clSeverityFilter
     # Returns:
     # (nothing)
     #
-    Self.mAcceptedSeverity.Value(prmSeverityLevel) = prmAllowOutput
+    Var tempSeverity As severity = stringtoseverity(prmSeverityLevel)
+    Self.mAcceptedSeverity.Value(tempSeverity) = prmAllowOutput
 
     End Sub
     Constructor()
@@ -31,14 +32,14 @@ Private Class clSeverityFilter
     End Constructor
     Public Sub ResetFilters()
 
-    Self.mAcceptedSeverity.Value(cstSeverityFatalError) = True
-    Self.mAcceptedSeverity.Value(cstSeverityError) = True
-    Self.mAcceptedSeverity.Value(cstSeverityWarning) = True
-    Self.mAcceptedSeverity.Value(cstSeverityMessage) = True
-    Self.mAcceptedSeverity.Value(cstSeverityInformation) = True
-    Self.mAcceptedSeverity.Value(cstSeverityStatistics) = True
-    Self.mAcceptedSeverity.Value(cstSeveritySummary) = True
-    Self.mAcceptedSeverity.Value(cstSeverityDebug) = True
+    Self.mAcceptedSeverity.Value(Severity.FatalError) = True
+    Self.mAcceptedSeverity.Value(Severity.Error) = True
+    Self.mAcceptedSeverity.Value(Severity.Warning) = True
+    Self.mAcceptedSeverity.Value(Severity.Message) = True
+    Self.mAcceptedSeverity.Value(Severity.Information) = True
+    Self.mAcceptedSeverity.Value(Severity.Statistics) = True
+    Self.mAcceptedSeverity.Value(Severity.Summary) = True
+    Self.mAcceptedSeverity.Value(Severity.Debug) = True
 
     Return
     End Sub
