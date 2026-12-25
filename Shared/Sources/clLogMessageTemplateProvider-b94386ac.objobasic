@@ -1,4 +1,4 @@
-Public Class clLogMessageTemplateProvider Implements itfMessageTemplateProvider
+Public Class clLogMessageTemplateProvider Implements lib_LogManager.itfMessageTemplateProvider
 
 
       Function Count() As Integer
